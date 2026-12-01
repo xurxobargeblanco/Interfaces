@@ -4,7 +4,6 @@ import './App.css';
 import Cabeceira from './Cabeceira';
 import Resumo from './Resumo';
 import NovaTarefa from './NovaTarea';
-import ListaTareas from './ListaTareas'
 
 function App() {
 
