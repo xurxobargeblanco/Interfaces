@@ -1,6 +1,4 @@
 
-import Tarefa from "./Tarefa";
-
 function ListaTareas({ tarefas, onCompletar, onEliminar }) {
 
   return (
