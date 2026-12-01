@@ -3,9 +3,8 @@ import './App.css';
 
 import Cabeceira from './Cabeceira';
 import Resumo from './Resumo';
-import NovaTarea from './NovaTarea';
-import ListaTareas from './ListaTareas';
-import PeLista from './PeLista';
+import NovaTarefa from './NovaTarea';
+import ListaTareas from './ListaTareas'
 
 function App() {
 
@@ -16,13 +15,23 @@ function App() {
     { id: "t-004", texto: "Regar as plantas", completed: true }
   ]);
 
+  function engadirTarefa(texto) {
+
+  const novaTarefa = {
+    id: crypto.randomUUID(), // ID aleatorio con
+    texto: texto,
+    completed: false
+  };
+
+  setTarefas([...tarefas, novaTarefa]);
+}
+
   return (
     <>
-      <Cabeceira />
-      <Resumo tarefas={tarefas} />
-      <NovaTarea />
-      <ListaTareas tarefas={tarefas} />
-      <PeLista />
+    <Cabeceira></Cabeceira>
+    <Resumo tarefas={tarefas}></Resumo>
+    <NovaTarefa onEngadir={engadirTarefa}></NovaTarefa>
+    
     </>
   );
 }
