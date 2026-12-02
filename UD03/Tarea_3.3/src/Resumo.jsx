@@ -1,12 +1,12 @@
 function Resumo({ tarefas }) {
 
-    const pendentes = tarefas.filter(tarefa => tarefa.completed === false).length;
+  const pendentes = tarefas.filter(tarefa => tarefa.completed === false).length;
 
-    const completadas = tarefas.filter(tarefa => tarefa.completed === true).length
+  const completadas = tarefas.filter(tarefa => tarefa.completed === true).length
 
-    const total = tarefas.length;
+  const total = tarefas.length;
 
-    const porcentaxe = total > 0 ? (completadas / total) * 100 : 0;
+  const porcentaxe = total > 0 ? (completadas / total) * 100 : 0;
 
   return (
     <section>
