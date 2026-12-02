@@ -42,8 +42,8 @@ function App() {
     <>
     <Cabeceira></Cabeceira>
     <Resumo tarefas={tarefas}></Resumo>
-    <NovaTarefa onEngadir={engadirTarefa}></NovaTarefa>
-    <ListaTareas tarefas={tarefas} onCompletar={completarTarefa} onEliminar={eliminarTarefa}></ListaTareas> 
+    <NovaTarefa Engadir={engadirTarefa}></NovaTarefa>
+    <ListaTareas tarefas={tarefas} Completar={completarTarefa} Eliminar={eliminarTarefa}></ListaTareas> 
     <PeLista></PeLista>
     </>
   );

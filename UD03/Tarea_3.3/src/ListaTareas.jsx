@@ -1,6 +1,6 @@
 import Tarefa from './Tarefa';
 
-function ListaTareas({ tarefas, onCompletar, onEliminar }) {
+function ListaTareas({ tarefas, Completar, Eliminar }) {
 
   return (
     <section>
@@ -10,8 +10,8 @@ function ListaTareas({ tarefas, onCompletar, onEliminar }) {
         <Tarefa
           key={tarefa.id}
           tarefa={tarefa}
-          onCompletar={onCompletar}
-          onEliminar={onEliminar}
+          Completar={Completar}
+          Eliminar={Eliminar}
         />
       ))}
 

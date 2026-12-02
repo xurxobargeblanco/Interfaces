@@ -1,22 +1,22 @@
 
 import { useState } from 'react';
 
-function NovaTarefa({ onEngadir }) {
+function NovaTarefa({ Engadir }) {
 
   const [texto, setTexto] = useState('');
 
-  function handleSubmit(e) {
+  function Submit(e) {
     e.preventDefault();
 
     if (texto.trim() === '') return;
 
-    onEngadir(texto);
+    Engadir(texto);
 
     setTexto('');
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={Submit}>
 
       <input
         type="text"

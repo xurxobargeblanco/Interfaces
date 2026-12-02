@@ -1,5 +1,5 @@
 
-function Tarefa({ tarefa, onCompletar, onEliminar }) {
+function Tarefa({ tarefa, Completar, Eliminar }) {
 
   return (
 
@@ -7,12 +7,12 @@ function Tarefa({ tarefa, onCompletar, onEliminar }) {
       <input
         type="checkbox"
         checked = {tarefa.completed}
-        onChange={() => onCompletar(tarefa.id)}
+        onChange={() => Completar(tarefa.id)}
       />
 
       <span>{tarefa.texto}</span>
 
-      <button onClick={() => onEliminar(tarefa.id)}>
+      <button onClick={() => Eliminar(tarefa.id)}>
         Eliminar
       </button>
     </article>
