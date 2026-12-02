@@ -4,7 +4,7 @@ function ListaTareas({ tarefas, onCompletar, onEliminar }) {
 
   return (
     <section>
-      <h2>As túas tarefas</h2>
+      <h2>A túa lista</h2>
 
       {tarefas.map(tarefa => (
         <Tarefa

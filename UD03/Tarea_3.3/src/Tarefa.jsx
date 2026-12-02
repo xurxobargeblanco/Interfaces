@@ -1,24 +1,22 @@
 
-
-import Tarefa from './Tarefa';
-
-function ListaTareas({ tarefas, onCompletar, onEliminar }) {
+function Tarefa({ tarefa, onCompletar, onEliminar }) {
 
   return (
-    <section>
-      <h2>As túas tarefas</h2>
 
-      {tarefas.map(tarefa => (
-        <Tarefa
-          key={tarefa.id}
-          tarefa={tarefa}
-          onCompletar={onCompletar}
-          onEliminar={onEliminar}
-        />
-      ))}
+    <article>
+      <input
+        type="checkbox"
+        checked = {tarefa.completed}
+        onChange={() => onCompletar(tarefa.id)}
+      />
 
-    </section>
+      <span>{tarefa.texto}</span>
+
+      <button onClick={() => onEliminar(tarefa.id)}>
+        Eliminar
+      </button>
+    </article>
   );
 }
 
-export default ListaTareas;
+export default Tarefa;

@@ -4,6 +4,8 @@ import './App.css';
 import Cabeceira from './Cabeceira';
 import Resumo from './Resumo';
 import NovaTarefa from './NovaTarea';
+import PeLista from './PeLista';
+import ListaTareas from './ListaTareas';
 
 function App() {
 
@@ -16,21 +18,33 @@ function App() {
 
   function engadirTarefa(texto) {
 
-  const novaTarefa = {
-    id: crypto.randomUUID(), // ID aleatorio con
-    texto: texto,
-    completed: false
-  };
+    const novaTarefa = {
+      id: crypto.randomUUID(), // ID aleatorio con JS
+      texto: texto,
+      completed: false
+    };
 
-  setTarefas([...tarefas, novaTarefa]);
-}
+    setTarefas([...tarefas, novaTarefa]);
+  }
+
+  function completarTarefa(id) {
+    setTarefas(
+      tarefas.map(tarefa => tarefa.id === id ? { ...tarefa, completed: !tarefa.completed } : tarefa
+      )
+    );
+  }
+
+  function eliminarTarefa(id) {
+    setTarefas( tarefas.filter(tarefa => tarefa.id !== id));
+  }
 
   return (
     <>
     <Cabeceira></Cabeceira>
     <Resumo tarefas={tarefas}></Resumo>
     <NovaTarefa onEngadir={engadirTarefa}></NovaTarefa>
-    
+    <ListaTareas tarefas={tarefas} onCompletar={completarTarefa} onEliminar={eliminarTarefa}></ListaTareas> 
+    <PeLista></PeLista>
     </>
   );
 }
