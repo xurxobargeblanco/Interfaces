@@ -6,6 +6,8 @@ import Resumo from './Resumo';
 import NovaTarefa from './NovaTarea';
 import PeLista from './PeLista';
 import ListaTareas from './ListaTareas';
+import FiltroEstado from './FiltroEstado';
+import ResumoEstado from './ResumenEstado';
 
 function App() {
 
@@ -16,10 +18,11 @@ function App() {
     { id: "t-004", texto: "Regar as plantas", completed: true }
   ]);
 
-  function engadirTarefa(texto) {
+  const [filtro, setFiltro] = useState("todas");
 
+  function engadirTarefa(texto) {
     const novaTarefa = {
-      id: crypto.randomUUID(), // ID aleatorio con JS
+      id: crypto.randomUUID(),
       texto: texto,
       completed: false
     };
@@ -29,22 +32,52 @@ function App() {
 
   function completarTarefa(id) {
     setTarefas(
-      tarefas.map(tarefa => tarefa.id === id ? { ...tarefa, completed: !tarefa.completed } : tarefa
+      tarefas.map(tarefa =>
+        tarefa.id === id
+          ? { ...tarefa, completed: !tarefa.completed }
+          : tarefa
       )
     );
   }
 
   function eliminarTarefa(id) {
-    setTarefas( tarefas.filter(tarefa => tarefa.id !== id));
+    setTarefas(tarefas.filter(tarefa => tarefa.id !== id));
+  }
+
+  let tarefasFiltradas;
+
+  if (filtro === "todas") {
+    tarefasFiltradas = tarefas
+  } else if (filtro === "pendentes") {
+    tarefasFiltradas = tarefas.filter((tarea) => tarea.completed === false)
+  } else if (filtro === "feitas") {
+    tarefasFiltradas = tarefas.filter((tarea) => tarea.completed === true)
   }
 
   return (
     <>
-    <Cabeceira></Cabeceira>
-    <Resumo tarefas={tarefas}></Resumo>
-    <NovaTarefa Engadir={engadirTarefa}></NovaTarefa>
-    <ListaTareas tarefas={tarefas} Completar={completarTarefa} Eliminar={eliminarTarefa}></ListaTareas> 
-    <PeLista></PeLista>
+      <Cabeceira />
+
+      <Resumo tarefas={tarefas} />
+
+      <NovaTarefa Engadir={engadirTarefa} />
+
+      
+      <FiltroEstado
+        filtro={filtro}
+        onCambiarFiltro={setFiltro}
+      />
+
+      <ResumoEstado tarefas={tarefasFiltradas} />
+
+      
+      <ListaTareas
+        tarefas={tarefasFiltradas}
+        Completar={completarTarefa}
+        Eliminar={eliminarTarefa}
+      />
+
+      <PeLista />
     </>
   );
 }

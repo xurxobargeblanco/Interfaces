@@ -1,11 +1,21 @@
-import Tarefa from "./Tarefa";
-import ListaTareas from "./ListaTareas";
 
-function FiltroEstado() {
+function FiltroEstado({filtro,onCambiarFiltro}) {
     
-
-
-    <button onClick={}>
+    return (
         
-    </button>
+        <div>
+            <button onClick={() => onCambiarFiltro("todas")}>
+                Todas
+            </button>
+            <button onClick={() => onCambiarFiltro("pendentes")}>
+                Pendentes
+            </button>
+            <button onClick={() => onCambiarFiltro("feitas")}>
+                Feitas
+            </button>
+        </div>
+
+    );
 }
+
+export default FiltroEstado;
