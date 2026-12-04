@@ -8,6 +8,7 @@ import PeLista from './PeLista';
 import ListaTareas from './ListaTareas';
 import FiltroEstado from './FiltroEstado';
 import ResumoEstado from './ResumenEstado';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
 
@@ -55,31 +56,35 @@ function App() {
   }
 
   return (
-    <>
-      <Cabeceira />
+  <div className="container py-5">
+    <div className="row justify-content-center">
+      <div className="col-12 col-lg-8">
 
-      <Resumo tarefas={tarefas} />
+        <Cabeceira />
 
-      <NovaTarefa Engadir={engadirTarefa} />
+        <Resumo tarefas={tarefas} />
 
-      
-      <FiltroEstado
-        filtro={filtro}
-        onCambiarFiltro={setFiltro}
-      />
+        <NovaTarefa Engadir={engadirTarefa} />
 
-      <ResumoEstado tarefas={tarefasFiltradas} />
+        <FiltroEstado
+          filtro={filtro}
+          onCambiarFiltro={setFiltro}
+        />
 
-      
-      <ListaTareas
-        tarefas={tarefasFiltradas}
-        Completar={completarTarefa}
-        Eliminar={eliminarTarefa}
-      />
+        <ResumoEstado tarefas={tarefasFiltradas} />
 
-      <PeLista />
-    </>
-  );
+        <ListaTareas
+          tarefas={tarefasFiltradas}
+          Completar={completarTarefa}
+          Eliminar={eliminarTarefa}
+        />
+
+        <PeLista />
+
+      </div>
+    </div>
+  </div>
+);
 }
 
 export default App;

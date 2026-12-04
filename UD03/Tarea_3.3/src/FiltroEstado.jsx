@@ -3,15 +3,21 @@ function FiltroEstado({filtro,onCambiarFiltro}) {
     
     return (
         
-        <div>
-            <button onClick={() => onCambiarFiltro("todas")}>
-                Todas
+        <div className="d-flex justify-content-center gap-2 mb-3">
+            <button 
+                className={`btn ${filtro === "todas" ? "btn-primary" : "btn-outline-primary"}`}
+                onClick={() => onCambiarFiltro("todas")}>
+                    Todas
             </button>
-            <button onClick={() => onCambiarFiltro("pendentes")}>
-                Pendentes
+            <button 
+                className={`btn ${filtro === "pendentes" ? "btn-primary" : "btn-outline-primary"}`}
+                onClick={() => onCambiarFiltro("pendentes")}>
+                    Pendentes
             </button>
-            <button onClick={() => onCambiarFiltro("feitas")}>
-                Feitas
+            <button 
+                className={`btn ${filtro === "feitas" ? "btn-primary" : "btn-outline-primary"}`}
+                onClick={() => onCambiarFiltro("feitas")}>
+                    Feitas
             </button>
         </div>
 

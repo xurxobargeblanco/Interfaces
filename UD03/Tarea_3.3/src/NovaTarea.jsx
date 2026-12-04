@@ -16,21 +16,31 @@ function NovaTarefa({ Engadir }) {
   }
 
   return (
-    <form onSubmit={Submit}>
+    <form onSubmit={Submit} className="mb-4">
 
-      <input
-        type="text"
-        placeholder="Escribe unha tarefa..."
-        value={texto}
-        onChange={(e) => setTexto(e.target.value)}
-      />
+      <label className="form-label fw-semibold">
+        Nova tarefa
+      </label>
 
-      <button type="submit">
-        Engadir tarefa
-      </button>
+      <div className="input-group">
+
+        <input
+          type="text"
+          className="form-control"
+          placeholder="Escribe unha tarefa..."
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+        />
+
+        <button type="submit" className="btn btn-primary">
+          Engadir tarefa
+        </button>
+
+      </div>
 
     </form>
   );
 }
 
 export default NovaTarefa;
+
